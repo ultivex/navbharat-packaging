@@ -17,9 +17,17 @@ import {
 } from './data/companyData';
 import { THEMES, type ColorMode, type ThemeId } from './themes';
 
+const BG_SLIDES = [
+  '/images/studio-warehouse.jpg',
+  '/images/cover.jpg',
+  '/images/box1_1.jpg',
+  '/images/New-Project.jpg',
+];
+
 export default function App() {
   const [themeId, setThemeId] = useState<ThemeId>('classic');
   const [colorMode, setColorMode] = useState<ColorMode>('light');
+  const [bgIndex, setBgIndex] = useState(0);
   const [selectedPlyIdx, setSelectedPlyIdx] = useState(1);
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [rfqSpec, setRfqSpec] = useState<string>('');
@@ -35,6 +43,13 @@ export default function App() {
   });
 
   const contactRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setBgIndex((prev) => (prev + 1) % BG_SLIDES.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
 
   // Apply active theme CSS variables to :root
   useEffect(() => {
@@ -67,21 +82,21 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen flex flex-col pb-20">
-      {/* FIXED FULL-PAGE MOVING 2-IMAGE BACKGROUND BEHIND TRANSLUCENT FROSTED GLASS */}
+      {/* FIXED FULL-PAGE MOVING BACKGROUND SLIDESHOW BEHIND TRANSLUCENT FROSTED GLASS */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <img
-          src="/images/cover.jpg"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover animate-kenburns"
-        />
-        <img
-          src="/images/studio-warehouse.jpg"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover animate-kenburns animate-bg-crossfade"
-        />
+        {BG_SLIDES.map((src, idx) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            className={`absolute inset-0 w-full h-full object-cover animate-kenburns transition-opacity duration-1000 ${
+              idx === bgIndex ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        ))}
         {/* Translucent frosted tint so background motion & architecture stay clearly visible */}
         <div
-          className="absolute inset-0 backdrop-blur-[4px] transition-colors duration-300"
+          className="absolute inset-0 backdrop-blur-[3px] transition-colors duration-300"
           style={{ backgroundColor: 'var(--glass)' }}
         />
       </div>
@@ -92,10 +107,10 @@ export default function App() {
         <main className="flex-1">
           {/* HERO SECTION */}
           <section className="relative overflow-hidden border-b" style={{ borderColor: 'var(--border)' }}>
-            <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-              <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+              <div className="grid lg:grid-cols-12 gap-8 items-stretch">
                 <div
-                  className="lg:col-span-6 space-y-6 rounded-2xl border p-6 sm:p-8 backdrop-blur-xl shadow-lg"
+                  className="lg:col-span-6 flex flex-col justify-between space-y-6 rounded-2xl border p-6 sm:p-8 backdrop-blur-xl shadow-lg"
                   style={{
                     backgroundColor: 'var(--glass-strong)',
                     borderColor: 'var(--border)',
@@ -151,10 +166,10 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Real Hero Photography + Clean Ply Strip */}
-              <div className="lg:col-span-6 space-y-4">
+              {/* Real Hero Photography + Clean Ply Strip (Flush-Aligned Height) */}
+              <div className="lg:col-span-6 flex flex-col justify-between gap-4">
                 <div
-                  className="rounded-xl overflow-hidden border aspect-[16/10]"
+                  className="rounded-2xl overflow-hidden border flex-1 min-h-[260px] shadow-lg"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
                 >
                   <img
@@ -166,8 +181,8 @@ export default function App() {
 
                 {/* Minimal Wall Strength Bar */}
                 <div
-                  className="rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                  style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+                  className="rounded-2xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-xl shadow-lg"
+                  style={{ backgroundColor: 'var(--glass-strong)', borderColor: 'var(--border)' }}
                 >
                   <div className="space-y-1">
                     <div className="text-xs font-mono uppercase" style={{ color: 'var(--muted)' }}>

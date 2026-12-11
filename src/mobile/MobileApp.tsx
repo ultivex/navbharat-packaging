@@ -53,12 +53,27 @@ const CHAPTER_STAGE = [
   },
 ];
 
+const BG_SLIDES = [
+  '/images/studio-warehouse.jpg',
+  '/images/cover.jpg',
+  '/images/box1_1.jpg',
+  '/images/New-Project.jpg',
+];
+
 export default function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [bgIndex, setBgIndex] = useState(0);
   const [boxStyle, setBoxStyle] = useState<BoxStyle>('rsc');
   const [boardFinish, setBoardFinish] = useState<BoardFinish>('kraft');
   const [ply, setPly] = useState<PlyOption>(5);
   const [rfqSubmitted, setRfqSubmitted] = useState(false);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setBgIndex((prev) => (prev + 1) % BG_SLIDES.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
@@ -100,19 +115,19 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#0D1117] text-slate-100">
-      {/* FIXED MOVING 2-IMAGE WAREHOUSE & FACILITY BACKDROP BEHIND TRANSLUCENT FROSTED GLASS */}
+      {/* FIXED MOVING WAREHOUSE & FACILITY SLIDESHOW BEHIND TRANSLUCENT FROSTED GLASS */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <img
-          src="/images/cover.jpg"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover animate-kenburns opacity-60"
-        />
-        <img
-          src="/images/studio-warehouse.jpg"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover animate-kenburns animate-bg-crossfade opacity-60"
-        />
-        <div className="absolute inset-0 bg-[#0D1117]/60 backdrop-blur-[5px]" />
+        {BG_SLIDES.map((src, idx) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            className={`absolute inset-0 w-full h-full object-cover animate-kenburns transition-opacity duration-1000 ${
+              idx === bgIndex ? 'opacity-70' : 'opacity-0'
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-[#0D1117]/50 backdrop-blur-[4px]" />
       </div>
 
       {/* CLEAN TOP HEADER */}

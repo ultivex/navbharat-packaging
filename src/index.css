@@ -2,9 +2,9 @@
 
 :root {
   --bg: #f7f3ec;
-  --glass: rgba(255, 252, 247, 0.72);
-  --glass-strong: rgba(250, 245, 236, 0.84);
-  --surface: rgba(255, 255, 255, 0.76);
+  --glass: rgba(255, 252, 247, 0.58);
+  --glass-strong: rgba(250, 245, 236, 0.78);
+  --surface: rgba(255, 255, 255, 0.78);
   --surface-alt: rgba(236, 227, 212, 0.72);
   --text: #141b29;
   --muted: #4b5568;
@@ -21,10 +21,12 @@
     transition: background-color 0.25s ease, color 0.25s ease;
   }
   h1, h2, h3, h4, .font-display {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
   .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -35,27 +37,15 @@ html.lenis, html.lenis body {
   scroll-behavior: auto !important;
 }
 
-@keyframes kenburnsSlow {
+@keyframes kenburnsLive {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: scale(1) translate3d(0%, 0%, 0);
   }
   50% {
-    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+    transform: scale(1.13) translate3d(-2.5%, -1.5%, 0);
   }
   100% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-}
-
-@keyframes bgCrossfade {
-  0%, 42% {
-    opacity: 1;
-  }
-  50%, 92% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
+    transform: scale(1) translate3d(0%, 0%, 0);
   }
 }
 
@@ -69,17 +59,14 @@ html.lenis, html.lenis body {
 }
 
 .animate-kenburns {
-  animation: kenburnsSlow 24s ease-in-out infinite;
-}
-
-.animate-bg-crossfade {
-  animation: bgCrossfade 16s ease-in-out infinite;
+  animation: kenburnsLive 12s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 42s linear infinite;
+  animation: marqueeScroll 38s linear infinite;
 }
 
 .animate-marquee:hover {
