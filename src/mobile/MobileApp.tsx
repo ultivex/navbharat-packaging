@@ -55,9 +55,7 @@ const CHAPTER_STAGE = [
 
 const BG_SLIDES = [
   '/images/studio-warehouse.jpg',
-  '/images/cover.jpg',
-  '/images/box1_1.jpg',
-  '/images/New-Project.jpg',
+  '/images/studio-manufacturing.jpg',
 ];
 
 export default function App() {
