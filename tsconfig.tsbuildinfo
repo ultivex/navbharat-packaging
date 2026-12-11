@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/desktop/desktopapp.tsx","./src/desktop/themes.ts","./src/desktop/components/boxestimator.tsx","./src/desktop/components/navbar.tsx","./src/desktop/components/themedock.tsx","./src/desktop/data/companydata.ts","./src/mobile/mobileapp.tsx","./src/mobile/data/companydata.ts"],"version":"5.7.3"}

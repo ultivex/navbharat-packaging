@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f3ec;
+  --glass: rgba(255, 252, 247, 0.72);
+  --glass-strong: rgba(250, 245, 236, 0.84);
+  --surface: rgba(255, 255, 255, 0.76);
+  --surface-alt: rgba(236, 227, 212, 0.72);
+  --text: #141b29;
+  --muted: #4b5568;
+  --border: rgba(30, 58, 95, 0.18);
+  --accent: #1e3a5f;
+  --accent-fg: #ffffff;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@keyframes kenburnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bgCrossfade {
+  0%, 42% {
+    opacity: 1;
+  }
+  50%, 92% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburnsSlow 24s ease-in-out infinite;
+}
+
+.animate-bg-crossfade {
+  animation: bgCrossfade 16s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

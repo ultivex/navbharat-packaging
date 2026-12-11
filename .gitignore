@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+*.local
+standard-website/node_modules
+standard-website/dist
+3d-scrollytelling/node_modules
+3d-scrollytelling/dist
